@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="clock"></h1>
+    <button id="btn" onclick="getClock()">setTimeout</button>
+    <button id="btn" onclick="start()">setInterval</button>
+
+    <script>
+        clock = document.getElementById('clock');
+        i = 0
+        function getClock(){
+            setTimeout(() => {
+                clock.innerText = 'Clock'
+            }, 1000);
+        }
+
+        function start(){
+            setInterval(() => {
+                clock.innerText = i++
+            }, 1000);
+        }
+        
+    </script>
+</body>
+</html>

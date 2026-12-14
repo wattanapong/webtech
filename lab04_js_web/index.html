@@ -15,6 +15,7 @@
         <div class="row bg-info bg-gradient p-4">
             <div class="col-1"><img src="../images/UP.png" height="100px"></div>
             <div class="col-10 text-light text-center">
+                <h1>Test H1</h1>
                 <h1 class="intro">Web Technology</h1>
             </div>
             <div class="col-1 text-light">
@@ -55,12 +56,12 @@
                         <div class="message">This part is the bottom of example text.</div>
                     </div>
                     <div class="col-12 mb-4 pb-3">
-                        <form action="" method="post">
+                        <form action="" method="post" id="myForm">
 
                             <!-- Text Input -->
                             <div class="mb-1">
                                 <label for="user" class="form-label">Username:</label>
-                                <input type="text" class="form-control" id="user" name="user" required>
+                                <input type="text" class="form-control" id="user" name="user" minlength="8" required>
                             </div>
 
                             <!-- Password Input -->
@@ -123,7 +124,7 @@
                             </div>
 
                             <!-- Submit Button -->
-                            <button type="submit" class="btn btn-primary">Submit</button>
+                            <button type="submit" class="btn btn-primary" onclick="checkPass()">Submit</button>
 
                         </form>
                     </div>
@@ -135,31 +136,64 @@
             </div>
         </div>
     </div>
-    <script src="js/prompt.js"></script>
+    <!-- <script src="js/prompt.js"></script> -->
     <script>
         element = document.querySelectorAll("h1.intro");
         element[0].innerHTML = element[0].innerHTML.toUpperCase()
         element[0].style.color = "red";
 
         stickElement = document.querySelectorAll("#stick1,#stick2,#stick3");
-        stickElement.forEach(element => {
+        stickElement.forEach((element,id) => {
+
             element.style.verticalAlign = "top";
+
+            element.style.color = id==0?"red":id==1?"green":"blue";
+            // if (id == 0)
+            //     element.style.color = "red";
+            // else if (id == 1)
+            //     element.style.color = "green";
+            // else if (id == 2)
+            //     element.style.color = "blue";
 
         });
 
         messages = document.getElementsByClassName("message")
-        console.log(messages)
+        console.log(messages[0].className)
         messages[0].style.display = "None"
 
         let jobs = document.getElementsByName("job");
         var option = document.createElement("option");
+        // <option></option>
         option.value = "other";
+         // <option value="other"></option>
         option.innerText = "อื่น ๆ";
+        // <option value="other">อื่น ๆ</option>
         jobs[0].appendChild(option);
+        // <select id="job"> ...
+            // <option value="other">อื่น ๆ</option>
+        // </select>
 
         element2 = document.getElementById("stick1");
         element2.innerHTML = "Sticky Note 2, the detail not update yet A B C D E F G H I J"
         element2.style.backgroundColor = "#FF0";
+
+        const checkPass = () =>{
+            const form = document.getElementById("myForm");
+            pass = document.getElementById('password').value;
+            console.log(pass);
+            const format = /[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/;
+            console.log(format.test(pass));
+            if (!format.test(pass)){
+                console.log('no special char')
+                
+                form.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    //form.submit(); 
+                });
+            }else{
+                form.submit(); 
+            }
+        }
     </script>
 </body>
 
