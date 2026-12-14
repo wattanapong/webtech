@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Attributes & data-*</title>
+</head>
+<body class="p-8 space-y-4">
+<img id="logo" src="img/logo.png" alt="Shop logo">
+<button class="buy rounded bg-orange-600 px-4 py-2 text-white" data-id="42"
+  data-price="199">Buy</button>
+
+<script>
+  const logo = document.querySelector("#logo");
+  logo.src = "img/logo-dark.png";   // property
+  logo.setAttribute("alt", "Dark"); // attribute
+  console.log(logo.getAttribute("src"));
+
+  const btn = document.querySelector(".buy");
+  console.log(btn.dataset.id);  // "42" (string)
+  btn.disabled = true;           // boolean
+  btn.removeAttribute("disabled");
+</script>
+</body>
+</html>

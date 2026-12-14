@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+<main class="mx-auto max-w-5xl space-y-4 p-6">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">Customer List</h1>
+    <p id="total" class="text-sm text-gray-500"></p>
+  </div>
+
+  <div class="flex flex-wrap gap-3">
+    <input id="search" type="search" placeholder="Search by name…"
+           class="flex-1 rounded border px-3 py-2 dark:bg-gray-800">
+    <select id="limitSelector" class="rounded border px-3 py-2 dark:bg-gray-800">
+      <option value="5">Show 5</option>
+      <option value="10" selected>Show 10</option>
+      <option value="20">Show 20</option>
+    </select>
+  </div>
+
+  <table class="w-full text-sm">
+    <thead class="bg-gray-100 text-left dark:bg-gray-800">
+      <tr><th class="p-2">No.</th><th class="p-2">Name</th><th class="p-2">Phone</th><th class="p-2">City</th></tr>
+    </thead>
+    <tbody id="tableBody">
+      <tr><td colspan="7" class="p-6 text-center text-gray-500">Loading customer data…</td></tr>
+    </tbody>
+  </table>
+
+  <div class="flex items-center justify-between">
+    <span id="countDisplay" class="text-gray-500"></span>
+    <div class="flex gap-2">
+      <button id="btnPrev" class="rounded border px-3 py-1 disabled:opacity-40">Previous</button>
+      <span id="pageIndicator" class="px-3 py-1 font-bold">1</span>
+      <button id="btnNext" class="rounded border px-3 py-1 disabled:opacity-40">Next</button>
+    </div>
+  </div>
+  <p id="error" class="text-red-600"></p>
+  <p class="text-sm text-gray-500">More demos: <a class="underline" href="/combinators.html">Promise.all / allSettled / race</a> ·
+    <a class="underline" href="/xhr.html">XMLHttpRequest vs fetch</a> · <a class="underline" href="/post.html">fetch POST</a></p>
+</main>
+<script src="/js/customers.js"></script>
+<%- include('partials/foot') %>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Promise combinators</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-6">
+  <h1 class="text-2xl font-bold">Promise combinators (CH9 slide 19)</h1>
+  <p>Open F12 → Console and Network → Fetch/XHR. The three requests start at the same time.</p>
+  <pre id="out" class="mt-4 rounded bg-gray-100 p-3 text-sm"></pre>
+  <script type="module">
+    const out = document.querySelector('#out');
+    const log = (...a) => { console.log(...a); out.textContent += a.join(' ') + '\n'; };
+
+    const urls = ['/api/customers', '/api/products', '/api/orders'];
+    const getJSON = (u) => fetch(u).then((r) => r.json());
+
+    // all succeed or fail fast
+    const [customers, products, orders] = await Promise.all(urls.map(getJSON));
+    log('all:', customers.length, products.length, orders.length);
+
+    // never rejects – check each status
+    const results = await Promise.allSettled(urls.map(getJSON));
+    results.forEach((r) => log(r.status)); // 'fulfilled' | 'rejected'
+
+    // first to finish wins (here: a 3 s timeout)
+    const timeout = new Promise((_, rej) =>
+      setTimeout(() => rej(new Error('timeout')), 3000));
+    const data = await Promise.race([getJSON(urls[0]), timeout]);
+    log('race:', data[0].customerName);
+  </script>
+</body>
+</html>

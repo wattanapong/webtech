@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Render a list from data</title>
+</head>
+<body class="p-8">
+<template id="row">
+  <li class="rounded border p-3">
+    <h3 class="font-bold"></h3><p class="text-sm"></p>
+  </li>
+</template>
+<ul id="products" class="grid gap-3 md:grid-cols-3"></ul>
+
+<script>
+  const products = [{ name: "Pen", price: 15 }, { name: "Book", price: 250 }];
+  const tpl = document.querySelector("#row");
+  const ul = document.querySelector("#products");
+  ul.replaceChildren(...products.map((p) => {
+    const li = tpl.content.cloneNode(true);
+    li.querySelector("h3").textContent = p.name;
+    li.querySelector("p").textContent = `${p.price} THB`;
+    return li;
+  }));
+</script>
+</body>
+</html>

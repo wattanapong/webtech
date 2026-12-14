@@ -1,0 +1,10 @@
+{
+  "name": "ch9-ex1-async",
+  "private": true,
+  "scripts": {
+    "event-loop": "node event-loop.js",
+    "callbacks": "node callbacks.js",
+    "promise": "node promise-demo.js",
+    "parallel": "node sequential-vs-parallel.mjs"
+  }
+}

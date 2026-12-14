@@ -1,0 +1,23 @@
+<%- include('../partials/header') %>
+<main class="max-w-3xl mx-auto p-6">
+  <a href="/items/new">+ New item</a>
+  <table class="w-full mt-4 bg-white">
+  <% items.forEach(item => { %>
+    <tr class="border-t">
+      <td class="p-2"><%= item.name %></td>
+      <td class="p-2"><%= item.price %></td>
+      <td class="p-2">
+        <a href="/items/<%= item.id %>/edit">Edit</a>
+      </td>
+      <td class="p-2">
+        <form action="/items/<%= item.id %>/delete"
+              method="post"
+              onsubmit="return confirm('Delete?')">
+          <button class="text-red-600">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+  </table>
+</main>
+<%- include('../partials/footer') %>

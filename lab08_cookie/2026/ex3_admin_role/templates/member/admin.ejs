@@ -1,0 +1,35 @@
+<%- include('../partials/header', { title: 'Admin' }) %>
+<header class="bg-slate-800 p-4 text-white">
+  Admin · <%= user.username %>
+  <a href="/member/member" class="ml-4 underline">Member page</a>
+  <form action="/member/logout" method="post" class="inline">
+    <button class="ml-4 underline">Logout</button>
+  </form>
+</header>
+<main class="mx-auto w-full max-w-3xl p-6">
+  <h1 class="mb-4 text-2xl font-bold">Members</h1>
+  <table class="w-full bg-white text-sm">
+    <thead class="bg-gray-100 text-left">
+      <tr><th class="p-2">id</th><th class="p-2">username</th><th class="p-2">role</th><th class="p-2">active</th><th class="p-2"></th></tr>
+    </thead>
+    <tbody>
+    <% members.forEach(m => { %>
+      <tr class="border-t">
+        <td class="p-2"><%= m.id %></td>
+        <td class="p-2"><%= m.username %></td>
+        <td class="p-2"><%= m.privilege_id === 2 ? 'admin' : 'member' %></td>
+        <td class="p-2"><%= m.active ? 'yes' : 'no' %></td>
+        <td class="p-2">
+          <% if (m.id !== user.id) { %>
+          <form action="/member/admin/<%= m.id %>/toggle" method="post">
+            <button class="<%= m.active ? 'text-red-600' : 'text-green-700' %> underline">
+              <%= m.active ? 'Disable' : 'Enable' %></button>
+          </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</main>
+<%- include('../partials/footer') %>

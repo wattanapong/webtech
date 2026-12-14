@@ -1,0 +1,12 @@
+CREATE DATABASE IF NOT EXISTS webtech;
+USE webtech;
+
+CREATE TABLE items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  price DECIMAL(10,2) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO items (name, price)
+VALUES ('Notebook', 35.00), ('Pen', 12.50);

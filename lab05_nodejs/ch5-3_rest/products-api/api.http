@@ -1,0 +1,34 @@
+@base = http://localhost:3000/api
+
+### List products
+GET {{base}}/products?q=pen
+
+### One product
+GET {{base}}/products/1
+
+### Create a product
+POST {{base}}/products
+Content-Type: application/json
+
+{ "name": "Notebook", "price": 45, "stock": 30 }
+
+### Bad input → 400
+POST {{base}}/products
+Content-Type: application/json
+
+{ "name": "Ruler", "price": "abc" }
+
+### Replace (PUT: send all fields)
+PUT {{base}}/products/1
+Content-Type: application/json
+
+{ "name": "Pen", "price": 18, "stock": 99, "categoryId": 1 }
+
+### Update stock only
+PATCH {{base}}/products/1
+Content-Type: application/json
+
+{ "stock": 5 }
+
+### Delete → 204 (404 the second time)
+DELETE {{base}}/products/2

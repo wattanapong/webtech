@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register · Lab 4-2 starter</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body class="bg-gray-50">
+  <main class="mx-auto max-w-md p-6">
+    <h1 class="mb-4 text-2xl font-bold">Register</h1>
+    <!-- novalidate: the browser does not block the submit, so app.js always runs
+         (it calls checkValidity / reportValidity itself – CH4-2 slide 9) -->
+    <form id="register" novalidate class="space-y-3 rounded-xl bg-white p-6 shadow">
+      <label class="block">Email
+        <input name="email" type="email" required
+          class="mt-1 w-full rounded border px-3 py-2 user-invalid:border-red-500">
+      </label>
+      <label class="block">Password (8+ characters)
+        <input name="password" type="password" minlength="8" required
+          class="mt-1 w-full rounded border px-3 py-2 user-invalid:border-red-500">
+      </label>
+      <label class="block">Confirm password
+        <input name="confirm" type="password" required
+          class="mt-1 w-full rounded border px-3 py-2 user-invalid:border-red-500">
+      </label>
+      <button class="w-full rounded bg-orange-600 py-2 font-semibold text-white hover:bg-orange-700">Register</button>
+    </form>
+  </main>
+
+  <dialog id="ok" class="m-auto rounded-xl p-6 backdrop:bg-black/50">
+    <p class="font-bold">Registered! (no backend yet – Week 6)</p>
+    <form method="dialog"><button class="mt-4 rounded bg-slate-800 px-3 py-1 text-white">Close</button></form>
+  </dialog>
+</body>
+</html>

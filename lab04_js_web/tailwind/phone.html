@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Custom error messages</title>
+</head>
+<body class="max-w-sm p-8">
+<label class="text-sm font-medium" for="phone">Phone</label>
+<input id="phone" name="phone" pattern="0[0-9]{9}" required
+  class="w-full rounded border px-3 py-2">
+<p id="phone-err" class="hidden text-sm text-red-600"></p>
+
+<script>
+  const phone = document.querySelector("[name=phone]");
+  const err = document.querySelector("#phone-err");
+
+  phone.addEventListener("blur", () => {
+    const ok = phone.checkValidity();
+    err.textContent = ok ? "" : "Phone must be 10 digits, e.g. 0812345678";
+    err.classList.toggle("hidden", ok);
+    phone.classList.toggle("border-red-500", !ok);
+    phone.setAttribute("aria-invalid", String(!ok));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<main class="max-w-3xl mx-auto p-6 space-y-2">
+<%# greeting card %>
+<h1>Hello, <%= user.name %>!</h1>
+<% if (user.isAdmin) { %>
+  <a href="/admin">Admin panel</a>
+<% } %>
+<p><%= note %></p>
+<div><%- note %></div>
+<p class="text-sm text-gray-500">View page source (Ctrl+U): the first note is escaped, the second is real HTML.</p>
+</main>
+<%- include('partials/footer') %>

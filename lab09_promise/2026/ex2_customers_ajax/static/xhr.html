@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>XMLHttpRequest vs fetch</title>
+</head>
+<body>
+  <h1>XMLHttpRequest vs fetch (CH9 slide 29)</h1>
+  <p>Open F12 → Console.</p>
+  <script>
+    // XMLHttpRequest (legacy)
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', '/customers/json?page=1');
+    xhr.onload = () => {
+      if (xhr.status === 200) {
+        const data = JSON.parse(xhr.responseText);
+        console.log('xhr', data);
+      }
+    };
+    xhr.onerror = () => console.error('Network');
+    xhr.send();
+  </script>
+  <script type="module">
+    // fetch (modern)
+    const res = await fetch('/customers/json?page=1');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    console.log('fetch', data);
+  </script>
+</body>
+</html>

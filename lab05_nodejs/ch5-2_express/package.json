@@ -1,0 +1,21 @@
+{
+  "name": "ch5-2-express",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "methods": "node --watch methods.js",
+    "params": "node --watch params.js",
+    "order": "node --watch order.js",
+    "middleware": "node --watch middleware.js",
+    "logger": "node --watch logger.js",
+    "static": "node --watch static.js",
+    "router": "node --watch router.js",
+    "errors": "node --watch errors.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

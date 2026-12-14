@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Storage</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="cart.js" defer></script>
+</head>
+<body class="mx-auto max-w-xl space-y-4 p-6">
+  <h1 class="text-2xl font-bold">localStorage & sessionStorage</h1>
+  <p>Open F12 → <b>Application</b> → Local Storage / Session Storage, then reload and open a new tab (slides 52–54).</p>
+  <button id="add" class="rounded bg-orange-600 px-4 py-2 text-white">Add iced coffee to cart</button>
+  <button id="clear" class="rounded border px-4 py-2">Clear cart</button>
+  <pre id="out" class="rounded bg-gray-100 p-3 text-sm"></pre>
+  <p>sessionStorage step (this tab only): <b id="step"></b></p>
+</body>
+</html>

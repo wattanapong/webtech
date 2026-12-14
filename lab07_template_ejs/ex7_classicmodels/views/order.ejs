@@ -1,0 +1,22 @@
+<%- include('partials/header', { title: 'Orders' }) %>
+<h1 class="text-2xl font-bold mb-4">Orders (<%= orders.length %>)</h1>
+<% if (orders.length === 0) { %>
+  <p>No orders.</p>
+<% } else { %>
+<table class="w-full bg-white text-sm">
+  <thead class="bg-gray-100 text-left">
+    <tr><th class="p-2">Order</th><th class="p-2">Date</th><th class="p-2">Status</th><th class="p-2">Details</th></tr>
+  </thead>
+  <tbody>
+  <% orders.forEach(o => { %>
+    <tr class="border-t">
+      <td class="p-2"><%= o.orderNumber %></td>
+      <td class="p-2"><%= o.orderDate.toISOString().slice(0, 10) %></td>
+      <td class="p-2"><%= o.status %></td>
+      <td class="p-2"><a class="text-blue-700 underline" href="<%= orderLink(o.orderNumber) %>">products</a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<% } %>
+<%- include('partials/footer') %>

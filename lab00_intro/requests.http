@@ -1,0 +1,5 @@
+### VS Code REST Client (CH1 slide 46): click "Send Request"
+GET http://localhost:3000/
+
+### HEAD request = curl -I
+HEAD http://localhost:3000/

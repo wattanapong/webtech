@@ -1,0 +1,14 @@
+<%- include('partials/header', { title: 'Customer' }) %>
+<% if (!customer) { %>
+  <p class="text-red-600">Customer not found.</p>
+<% } else { %>
+  <h1 class="text-2xl font-bold"><%= customer.customerName %></h1>
+  <dl class="mt-4 grid grid-cols-[10rem_1fr] gap-2 rounded bg-white p-4 shadow">
+    <dt class="font-medium">Contact</dt><dd><%= customer.contactFirstName %> <%= customer.contactLastName %></dd>
+    <dt class="font-medium">Phone</dt><dd><%= customer.phone %></dd>
+    <dt class="font-medium">Address</dt><dd><%= customer.addressLine1 %>, <%= customer.city %>, <%= customer.country %></dd>
+    <dt class="font-medium">Credit limit</dt><dd><%= customer.creditLimit %></dd>
+  </dl>
+  <p class="mt-4"><a class="text-blue-700 underline" href="/orders/<%= customer.customerNumber %>">Orders of this customer</a></p>
+<% } %>
+<%- include('partials/footer') %>

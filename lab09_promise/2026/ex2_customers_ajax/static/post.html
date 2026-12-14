@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>fetch POST – send JSON</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="max-w-md space-y-3 p-6">
+  <h1 class="text-2xl font-bold">fetch POST (CH9 slide 32)</h1>
+  <button id="send" class="rounded bg-blue-600 px-4 py-2 text-white">Add “Phayao Coffee”</button>
+  <p id="result"></p>
+  <script type="module">
+    document.querySelector('#send').addEventListener('click', async () => {
+      const res = await fetch('/customers/api', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Phayao Coffee',
+          city: 'Phayao',
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const { id } = await res.json();
+      document.querySelector('#result').textContent = `created customerNumber ${id} → /customers/${id}`;
+    });
+  </script>
+</body>
+</html>

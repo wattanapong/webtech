@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<main class="max-w-3xl mx-auto p-6">
+<h1><%= title %></h1>
+<% if (products.length === 0) { %>
+  <p>No products yet.</p>
+<% } else { %>
+  <ul>
+  <% products.forEach(p => { %>
+    <li><%= p.name %> – <%= p.price %> ฿</li>
+  <% }) %>
+  </ul>
+<% } %>
+</main>
+<%- include('partials/footer') %>

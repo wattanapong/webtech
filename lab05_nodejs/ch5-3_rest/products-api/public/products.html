@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products · fetch + REST API</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50">
+  <main class="mx-auto max-w-xl space-y-6 p-6">
+    <h1 class="text-2xl font-bold">Products</h1>
+
+    <!-- slide 59: submit a form as JSON -->
+    <form id="product-form" class="grid grid-cols-4 gap-2">
+      <input name="name" required placeholder="Name" class="col-span-2 rounded border px-2 py-1">
+      <input name="price" type="number" step="0.01" min="0" required placeholder="Price" class="rounded border px-2 py-1">
+      <input name="stock" type="number" min="0" value="0" placeholder="Stock" class="rounded border px-2 py-1">
+      <button class="col-span-4 rounded bg-blue-600 py-2 text-white">Add product</button>
+    </form>
+
+    <!-- slide 58: load & render with fetch -->
+    <ul id="list" class="grid gap-2"></ul>
+  </main>
+  <script type="module" src="js/products.js"></script>
+</body>
+</html>

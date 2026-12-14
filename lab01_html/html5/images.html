@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Images done right</title>
+</head>
+<body>
+  <main>
+    <h1>Images done right</h1>
+    <img src="images/cat.png" alt="Orange kitten sitting"
+         width="400" height="300" loading="lazy">
+
+    <figure>
+      <img src="images/dog.webp" alt="Smiling Pomeranian"
+           width="400" height="300">
+      <figcaption>Our dorm mascot</figcaption>
+    </figure>
+
+    <picture>
+      <source srcset="hero.avif" type="image/avif">
+      <source srcset="hero.webp" type="image/webp">
+      <img src="hero.jpg" alt="UP campus at sunset">
+    </picture>
+  </main>
+</body>
+</html>

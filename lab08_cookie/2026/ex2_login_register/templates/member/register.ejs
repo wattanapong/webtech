@@ -1,0 +1,28 @@
+<%- include('../partials/header', { title: 'Register' }) %>
+<main class="mx-auto mt-16 w-full max-w-sm rounded-xl bg-white p-6 shadow">
+  <h2 class="mb-4 text-center text-2xl font-bold">Register</h2>
+  <form action="/member/register" method="post" class="space-y-3">
+    <label class="block">Username
+      <input name="username" required class="mt-1 w-full rounded border px-3 py-2">
+    </label>
+    <label class="block">Password (8+ characters)
+      <input name="password" type="password" minlength="8" required
+             class="mt-1 w-full rounded border px-3 py-2">
+    </label>
+    <label class="block">Confirm password
+      <input name="confirmPassword" type="password" minlength="8" required
+             class="mt-1 w-full rounded border px-3 py-2">
+    </label>
+    <label class="flex gap-2 text-sm">
+      <input type="checkbox" name="consent"
+             value="yes" required>
+      <span>I have read the
+      <a href="/privacy" class="underline">
+        Privacy Notice</a> and agree.</span>
+    </label>
+    <button class="w-full rounded bg-green-600 py-2 text-white hover:bg-green-700">Register</button>
+    <% if (locals.msg) { %><p class="text-red-600"><%= msg %></p><% } %>
+    <p class="text-sm">Have an account? <a href="/member/login" class="text-blue-700 underline">Login</a></p>
+  </form>
+</main>
+<%- include('../partials/footer') %>

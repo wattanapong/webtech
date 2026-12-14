@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-gray-50">
+  <main class="mx-auto mt-24 max-w-sm rounded-xl bg-cyan-100 p-6 shadow">
+    <h2 class="mb-4 text-center text-2xl font-bold">Login</h2>
+    <form action="/member/verify" method="post" class="space-y-3">
+      <label class="block">Username
+        <input name="username" required value="<%= locals.username ?? '' %>"
+               class="mt-1 w-full rounded border bg-white px-3 py-2">
+      </label>
+      <label class="block">Password
+        <input name="password" type="password" required
+               class="mt-1 w-full rounded border bg-white px-3 py-2">
+      </label>
+      <button class="w-full rounded bg-blue-600 py-2 text-white hover:bg-blue-700">Login</button>
+      <p class="text-red-600"><%= locals.msg ? msg : "" %></p>
+    </form>
+  </main>
+</body>
+</html>

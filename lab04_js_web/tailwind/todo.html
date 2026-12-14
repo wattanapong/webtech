@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Creating & inserting elements</title>
+  <script src="todo.js" defer></script>
+</head>
+<body class="mx-auto max-w-md p-8">
+  <h1 class="text-2xl font-bold">To-do</h1>
+  <form id="todo-form" class="mt-4 flex gap-2">
+    <input name="task" required placeholder="New task" class="flex-1 rounded border px-3 py-2">
+    <button class="rounded bg-blue-600 px-4 text-white">Add</button>
+  </form>
+  <ul id="todo" class="mt-4 space-y-2"></ul>
+</body>
+</html>

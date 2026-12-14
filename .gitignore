@@ -10,3 +10,4 @@ slides/
 
 # secrets – never commit (copy .env.example instead)
 .env
+lab06_git/conflict-demo/

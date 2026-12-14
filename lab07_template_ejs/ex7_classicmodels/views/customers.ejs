@@ -1,0 +1,19 @@
+<%- include('partials/header', { title: 'Customers' }) %>
+<h1 class="text-2xl font-bold mb-4">Customers</h1>
+<table class="w-full bg-white text-sm">
+  <thead class="bg-gray-100 text-left">
+    <tr><th class="p-2">#</th><th class="p-2">Name</th><th class="p-2">City</th><th class="p-2">Country</th><th class="p-2">Orders</th></tr>
+  </thead>
+  <tbody>
+  <% customers.forEach(c => { %>
+    <tr class="border-t">
+      <td class="p-2"><%= c.customerNumber %></td>
+      <td class="p-2"><a class="text-blue-700 underline" href="/customers/<%= c.customerNumber %>"><%= c.customerName %></a></td>
+      <td class="p-2"><%= c.city %></td>
+      <td class="p-2"><%= c.country %></td>
+      <td class="p-2"><a class="text-blue-700 underline" href="/orders/<%= c.customerNumber %>">orders</a></td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+<%- include('partials/footer') %>

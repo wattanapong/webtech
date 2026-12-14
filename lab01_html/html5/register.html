@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register · CampusFix</title>
+</head>
+<body>
+  <main>
+    <h1>Register a repair request</h1>
+    <!-- CH2 slide 51: built-in validation. Try to submit empty or wrong values. -->
+    <form action="/register" method="post">
+      <p>
+        <label for="studentId">Student ID</label>
+        <input id="studentId" name="studentId" required
+               pattern="[0-9]{8}" title="8-digit student ID">
+      </p>
+      <p>
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required>
+      </p>
+      <p>
+        <label for="age">Age</label>
+        <input id="age" type="number" name="age" min="17" max="99">
+      </p>
+      <p>
+        <label for="username">Username</label>
+        <input id="username" name="username" minlength="4" maxlength="20">
+      </p>
+      <p>
+        <label for="detail">Detail</label>
+        <textarea id="detail" name="detail" required maxlength="500"></textarea>
+      </p>
+      <p>
+        <label for="building">Building</label>
+        <select id="building" name="building" required>
+          <option value="">-- choose --</option>
+          <option>Dorm A</option>
+        </select>
+      </p>
+      <button type="submit">Register</button>
+    </form>
+  </main>
+</body>
+</html>

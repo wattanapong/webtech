@@ -1,0 +1,13 @@
+body {
+  background-color: #fff7ed;
+  background-image: url("food.png");
+  font-family: system-ui, sans-serif;
+}
+.title {
+  color: navy;
+  text-align: center;
+}
+.note {
+  font-size: 1.25rem;
+  color: crimson;
+}

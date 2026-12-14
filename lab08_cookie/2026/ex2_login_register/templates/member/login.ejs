@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: 'Login' }) %>
+<main class="mx-auto mt-24 w-full max-w-sm rounded-xl bg-white p-6 shadow">
+  <h2 class="mb-4 text-center text-2xl font-bold">Login</h2>
+  <form action="/member/verify" method="post" class="space-y-3">
+    <label class="block">Username
+      <input name="username" required value="<%= locals.username ?? '' %>"
+             class="mt-1 w-full rounded border px-3 py-2">
+    </label>
+    <label class="block">Password
+      <input name="password" type="password" required
+             class="mt-1 w-full rounded border px-3 py-2">
+    </label>
+    <button class="w-full rounded bg-blue-600 py-2 text-white hover:bg-blue-700">Login</button>
+    <% if (locals.msg) { %>
+      <p class="<%= msg.includes('Success') ? 'text-green-700' : 'text-red-600' %>"><%= msg %></p>
+    <% } %>
+    <p class="text-sm">No account? <a href="/member/register" class="text-blue-700 underline">Register</a></p>
+  </form>
+</main>
+<%- include('../partials/footer') %>

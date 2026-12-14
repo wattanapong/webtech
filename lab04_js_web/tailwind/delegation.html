@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Event delegation</title>
+</head>
+<body class="p-8">
+<ul id="cart" class="space-y-2">
+  <li>Pen <button data-id="1" class="del text-red-600">✕</button></li>
+  <li>Ink <button data-id="2" class="del text-red-600">✕</button></li>
+</ul>
+
+<script>
+  const cart = document.querySelector("#cart");
+  cart.addEventListener("click", (e) => {
+    const btn = e.target.closest("button.del");
+    if (!btn) return;          // clicked elsewhere
+    console.log("delete item", btn.dataset.id);
+    btn.closest("li").remove();
+  });
+  // works for <li> added later too!
+</script>
+</body>
+</html>

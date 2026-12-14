@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register (Tailwind v4)</title>
+  <!-- in <head>: Tailwind v4 Play CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">
+  </script>
+  <!-- slide 43: Constraint Validation API (password = confirm) -->
+  <script src="validate.js" defer></script>
+</head>
+<body>
+<form id="register" class="mx-auto max-w-md space-y-4 p-6">
+  <label class="block">
+    <span class="text-sm font-medium">Email</span>
+    <input name="email" type="email" required
+      class="mt-1 w-full rounded-lg border px-3 py-2
+    focus:outline-orange-500
+    user-invalid:border-red-500">
+  </label>
+  <label class="block">
+    <span class="text-sm font-medium">Password (8+ characters)</span>
+    <input name="password" type="password" minlength="8" required
+      class="mt-1 w-full rounded-lg border px-3 py-2
+    focus:outline-orange-500
+    user-invalid:border-red-500">
+  </label>
+  <label class="block">
+    <span class="text-sm font-medium">Confirm password</span>
+    <input name="confirm" type="password" required
+      class="mt-1 w-full rounded-lg border px-3 py-2
+    focus:outline-orange-500
+    user-invalid:border-red-500">
+  </label>
+  <button class="w-full rounded-lg bg-orange-600 py-2
+    font-semibold text-white hover:bg-orange-700">
+    Register
+  </button>
+</form>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Native modal with dialog</title>
+</head>
+<body>
+  <main>
+    <button id="openBtn" type="button">Delete request</button>
+
+    <dialog id="confirm">
+      <form method="dialog">
+        <p>Delete this repair request?</p>
+        <button value="cancel">Cancel</button>
+        <button value="ok">Delete</button>
+      </form>
+    </dialog>
+  </main>
+
+  <script>
+    const dlg = document.querySelector("#confirm");
+    document.querySelector("#openBtn")
+      .addEventListener("click", () => dlg.showModal());
+    dlg.addEventListener("close", () => {
+      console.log(dlg.returnValue); // "ok" or "cancel"
+    });
+  </script>
+</body>
+</html>

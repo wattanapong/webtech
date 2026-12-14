@@ -1,0 +1,9 @@
+{
+  "station": {
+    "id": 48310,
+    "name": "Phayao",
+    "temp": 26.0,
+    "tempUnit": "C",
+    "humidity": 88
+  }
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>querySelector & querySelectorAll</title>
+  <script src="select.js" defer></script>
+</head>
+<body class="p-8">
+  <h1 id="title" class="text-2xl font-bold">Select elements</h1>
+  <p id="promo" class="bg-yellow-200 p-2">Promo banner (select.js removes it)</p>
+  <input name="email" type="email" placeholder="email" class="mt-4 rounded border px-3 py-2">
+  <div class="mt-4 grid gap-3 md:grid-cols-3">
+    <div class="card rounded border p-4">Card 1</div>
+    <div class="card rounded border p-4" hidden>Card 2 (hidden)</div>
+    <div class="card rounded border p-4">Card 3</div>
+  </div>
+  <p class="mt-4 text-sm text-gray-500">Open F12 → Console to see the results.</p>
+</body>
+</html>

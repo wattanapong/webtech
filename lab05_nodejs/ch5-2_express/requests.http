@@ -1,0 +1,37 @@
+### VS Code REST Client – start the matching script first (npm run <name>)
+
+### index.js (npm run dev)
+GET http://localhost:3000/api/hello
+
+### methods.js
+POST http://localhost:3000/products
+
+### methods.js
+DELETE http://localhost:3000/products/7
+
+### params.js
+GET http://localhost:3000/products?q=pen&sort=price&page=2
+
+### order.js
+GET http://localhost:3000/assets/img/logo.png
+
+### middleware.js – 400
+POST http://localhost:3000/api/register
+Content-Type: application/json
+
+{ "email": "a@up.ac.th", "password": "123" }
+
+### middleware.js – 201
+POST http://localhost:3000/api/register
+Content-Type: application/json
+
+{ "email": "a@up.ac.th", "password": "secret123" }
+
+### logger.js – 415 (not JSON)
+POST http://localhost:3000/api/items
+Content-Type: text/plain
+
+hello
+
+### errors.js – 400 with message
+GET http://localhost:3000/api/items/abc
