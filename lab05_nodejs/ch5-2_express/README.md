@@ -14,7 +14,7 @@ Slides: **CH5-2 – ExpressJS**. The screenshot slides (`index.js`, `index_path.
 | `router.js` + `routes/` | 21 | `npm run router` | Router modules (`routes/products.js`, `routes/pages.js`) – the slide calls it `index.js` |
 | `errors.js` + `public/404.html` | 23–24 | `npm run errors` | 404 middleware, error handler, async errors |
 | `requests.http` | – | VS Code REST Client | Ready-made requests for the files above |
-| `lab6-skeleton/` | 26–30 | see its README | Lab 6 · group project skeleton (`--env-file`, routes/, public/) |
+| `lab6-skeleton/` | 26–37 | see its README | Lab 6 · group project skeleton (`--env-file`, routes/, public/) + **Tailwind CLI for dev and prod** (slides 29–35) |
 
 ```bash
 git pull
@@ -23,3 +23,14 @@ npm install
 npm run dev          # or: npm run params, npm run errors, …
 ```
 Every example listens on port 3000 – stop one (Ctrl+C) before you start the next.
+
+## TailwindCSS in Express (slides 29–35)
+
+`lab6-skeleton/` shows the full setup: `src/input.css` → Tailwind CLI → `public/css/output.css` → `express.static`.
+
+```bash
+cd lab05_nodejs/ch5-2_express/lab6-skeleton
+npm install && cp .env.example .env
+npm run dev                      # development: CSS --watch + node --watch
+npm run build && npm start       # production: minified CSS, plain node
+```

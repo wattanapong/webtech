@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@source "../views";        /* .ejs files (Week 9) */
+@theme {
+  --color-brand: #ea580c;  /* → bg-brand, text-brand */
+}
